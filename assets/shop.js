@@ -117,7 +117,7 @@ if(cartEl)cartEl.addEventListener("input",function(e){var s=e.target.dataset&&e.
 window.addEventListener("storage",function(e){if(e.key===KEY){badge();if(cartEl)renderCart()}});
 document.querySelectorAll("[data-shop]").forEach(shop);
 document.querySelectorAll("select[data-variant]").forEach(function(s){var w=s.closest(".ph-cta"),b=w.querySelector("[data-add-slug]"),pr=w.querySelector("[data-vprice]");function u(){var o=s.options[s.selectedIndex];b.dataset.addSlug=o.value;pr.textContent=o.dataset.price}s.addEventListener("change",u);u()});
-document.querySelectorAll("[data-add-slug]").forEach(function(b){var t=b.textContent,h;b.addEventListener("click",function(){dyn(b.dataset.addSlug);if(!P[b.dataset.addSlug])return;var qn=b.closest(".ph-shop-col"),qs=qn&&qn.querySelector(".ph-det-q span");nt=qn&&qn.querySelector(".ph-note textarea");add(b.dataset.addSlug,qs?Math.max(1,+qs.textContent||1):1,nt&&nt.value);badge();b.textContent="Im Warenkorb ✓";clearTimeout(h);h=setTimeout(function(){b.textContent=t},1800)})});
+document.querySelectorAll("[data-add-slug]").forEach(function(b){var t=b.textContent,h;b.addEventListener("click",function(){dyn(b.dataset.addSlug);if(!P[b.dataset.addSlug])return;var qn=b.closest(".ph-shop-col"),qs=qn&&qn.querySelector(".ph-det-q span");nt=qn&&qn.querySelector(".ph-wish textarea");add(b.dataset.addSlug,qs?Math.max(1,+qs.textContent||1):1,nt&&nt.value);badge();b.textContent="Im Warenkorb ✓";clearTimeout(h);h=setTimeout(function(){b.textContent=t},1800)})});
 if(cartEl)renderCart();
 badge();
 })();
