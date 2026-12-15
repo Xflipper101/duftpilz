@@ -192,3 +192,4 @@ section[id]{scroll-margin-top:90px}
 .ph-card:has(.ph-photo[src$="spray-stop.webp"]) .ph-go{align-self:auto;margin-right:auto;margin-left:12.5%}
 .ph-card:has(.ph-photo[src$="home-maerchenwald.webp"]) .ph-go{margin-right:auto;margin-left:21.8%}
 #stop{scroll-margin-top:6rem}#shop{scroll-margin-top:6rem}
+.ph-toggle{display:inline-flex;padding:3px;border:1px solid #c9b8ab;border-radius:999px;background:#efe6df}.ph-toggle button{padding:.35rem 1rem;border-radius:999px;background:transparent;color:#5a4f48;font:inherit;font-size:.9rem;cursor:pointer;transition:background .2s,color .2s}.ph-toggle button.on{background:#9b2c22;color:#fff}

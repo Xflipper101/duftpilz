@@ -119,4 +119,5 @@ document.querySelectorAll("[data-add-slug]").forEach(function(b){var t=b.textCon
 if(cartEl)renderCart();
 badge();
 })();
+document.querySelectorAll(".ph-toggle").forEach(function(t){var sel=t.nextElementSibling,bs=t.querySelectorAll("button");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.toggle("on",x===b);x.setAttribute("aria-checked",x===b)});sel.value=b.dataset.v;sel.dispatchEvent(new Event("change"))})})});
 document.querySelectorAll(".ph-cta[data-base]").forEach(function(w){var ss=w.querySelectorAll("select[data-part]"),b=w.querySelector("[data-add-slug]"),pr=w.querySelector("[data-vprice]");function u(){var v=[w.dataset.base];ss.forEach(function(s){var o=s.options[s.selectedIndex];v.push(o.value);if(o.dataset.price)pr.textContent=o.dataset.price});b.dataset.addSlug=v.join("-")}ss.forEach(function(s){s.addEventListener("change",u)});u()});
