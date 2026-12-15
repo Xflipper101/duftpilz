@@ -188,3 +188,7 @@ section[id]{scroll-margin-top:90px}
 .ft-ki{display:flex;align-items:center;gap:.75rem;max-width:26rem;text-align:left;line-height:1.45}
 .ft-ki img{flex:none;width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 @media(max-width:640px){.ft-bottom{justify-content:center;text-align:center}.ft-ki{margin:0 auto}}
+.ph-go{display:inline-flex;align-items:center;margin-top:.6rem;padding:.5rem 1.1rem;border-radius:999px;background:#9b2c22;color:#fff!important;font-size:.85rem;text-decoration:none}.ph-go:hover{background:#7d2219}
+.ph-card:has(.ph-photo[src$="spray-stop.webp"]) .ph-go{align-self:auto;margin-right:auto;margin-left:12.5%}
+.ph-card:has(.ph-photo[src$="home-maerchenwald.webp"]) .ph-go{margin-right:auto;margin-left:21.8%}
+#stop{scroll-margin-top:6rem}#shop{scroll-margin-top:6rem}
