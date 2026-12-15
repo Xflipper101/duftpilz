@@ -22,10 +22,11 @@ function show(e,v){e.style.display=v?"":"none"}
 
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));return s&&s.state&&Array.isArray(s.state.lines)?s.state.lines:[]}catch(e){return[]}}
 function save(l){localStorage.setItem(KEY,JSON.stringify({state:{lines:l},version:0}));badge()}
-function add(slug,q){var l=load(),i=l.findIndex(function(x){return x.slug===slug});if(i>=0)l[i]={slug:slug,qty:l[i].qty+q};else l.push({slug:slug,qty:q});save(l)}
-function setQty(slug,q){var l=load();save(q<=0?l.filter(function(x){return x.slug!==slug}):l.map(function(x){return x.slug===slug?{slug:slug,qty:q}:x}))}
+function line(slug,q,n){var o={slug:slug,qty:q};if(n)o.note=n;return o}
+function add(slug,q,n){n=(n||"").trim();var l=load(),i=l.findIndex(function(x){return x.slug===slug&&(x.note||"")===n});if(i>=0)l[i]=line(slug,l[i].qty+q,n);else l.push(line(slug,q,n));save(l)}
+function setQty(k,q){var l=load();save(q<=0?l.filter(function(x,i){return i!==k}):l.map(function(x,i){return i===k?line(x.slug,q,x.note):x}))}
 function badge(){var n=load().reduce(function(a,x){return a+x.qty},0);document.querySelectorAll(".ph-cart b").forEach(function(b){b.textContent=n;show(b,n>0)})}
-function totals(){var items=load().map(function(l){var p=P[l.slug];return p?{slug:l.slug,product:p,qty:l.qty,line:p.price*l.qty}:null}).filter(Boolean);
+function totals(){var items=load().map(function(l,i){dyn(l.slug);var p=P[l.slug];return p?{idx:i,slug:l.slug,note:l.note||"",product:p,qty:l.qty,line:p.price*l.qty}:null}).filter(Boolean);
  var sub=items.reduce(function(a,x){return a+x.line},0),ship=sub>=8000||sub===0?0:900;return{items:items,subtotal:sub,shipping:ship,total:sub+ship}}
 
 function combos(sizes,prices){var r=[],S=function(a){return a.reduce(function(x,y){return x+y},0)};
@@ -98,25 +99,25 @@ function renderCart(){
   +'<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden"><p role="alert" class="text-sm text-danger" data-err></p><button type="submit" class="'+PRI+' mt-2">Zahlungspflichtig bestellen</button></form></div></aside></div>';
   full=cartEl;var form=cartEl.querySelector("form"),err=cartEl.querySelector("[data-err]"),btn=form.querySelector("button[type=submit]");show(err,0);
   form.addEventListener("submit",function(e){e.preventDefault();if(!form.reportValidity())return;
-   var fd=new FormData(form);fd.set("items",JSON.stringify(totals().items.map(function(x){return{slug:x.slug,qty:x.qty}})));
+   var fd=new FormData(form);fd.set("items",JSON.stringify(totals().items.map(function(x){return{slug:x.slug,qty:x.qty,note:x.note}})));
    btn.disabled=true;btn.textContent="Wird gesendet…";show(err,0);
    fetch("/duftpilz/api/order.php",{method:"POST",body:fd}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw Error(j.error||"");return j})})
    .then(function(){save([]);done=true;renderCart()})
    .catch(function(x){err.textContent=x instanceof TypeError||!x.message?"Die Bestellung konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.":x.message;show(err,1)})
    .finally(function(){btn.disabled=false;btn.textContent="Zahlungspflichtig bestellen"})});
  }
- var list=cartEl.querySelector("[data-list]"),focused=document.activeElement&&document.activeElement.dataset.slug;
- list.innerHTML=t.items.map(function(x){return '<li class="flex gap-4 py-4"><img src="'+(x.product.img||(x.slug.indexOf("duftpilz-spray-")===0?SHOPS.spray.img:IMG))+'" alt="" class="size-20 rounded-sm object-cover"><div class="flex-1"><p class="font-medium">'+esc(x.product.name)+'</p><p class="text-xs text-muted">'+esc(x.product.unit)+'</p><div class="mt-2 flex items-center gap-3 text-sm"><label>Menge <input type="number" min="1" value="'+x.qty+'" data-slug="'+x.slug+'" class="ml-1 w-16 rounded-sm border border-border bg-surface px-2 py-1"></label><span class="ml-auto tabular-nums">'+eur(x.line)+"</span></div></div></li>"}).join("");
- if(focused){var fi=list.querySelector('[data-slug="'+focused+'"]');if(fi){fi.focus();var v=fi.value;fi.value="";fi.value=v}}
+ var list=cartEl.querySelector("[data-list]"),focused=document.activeElement&&document.activeElement.dataset.idx;
+ list.innerHTML=t.items.map(function(x){return '<li class="flex gap-4 py-4"><img src="'+(x.product.img||(x.slug.indexOf("duftpilz-spray-")===0?SHOPS.spray.img:IMG))+'" alt="" class="size-20 rounded-sm object-cover"><div class="flex-1"><p class="font-medium">'+esc(x.product.name)+'</p><p class="text-xs text-muted">'+esc(x.product.unit)+'</p>'+(x.note?'<p class="mt-1 whitespace-pre-line text-xs text-muted">Ihr Wunsch: '+esc(x.note)+'</p>':'')+'<div class="mt-2 flex items-center gap-3 text-sm"><label>Menge <input type="number" min="1" value="'+x.qty+'" data-idx="'+x.idx+'" class="ml-1 w-16 rounded-sm border border-border bg-surface px-2 py-1"></label><span class="ml-auto tabular-nums">'+eur(x.line)+"</span></div></div></li>"}).join("");
+ if(focused){var fi=list.querySelector('[data-idx="'+focused+'"]');if(fi){fi.focus();var v=fi.value;fi.value="";fi.value=v}}
  cartEl.querySelector("[data-sub]").textContent=eur(t.subtotal);cartEl.querySelector("[data-ship]").textContent=t.shipping===0?"kostenfrei":eur(t.shipping);cartEl.querySelector("[data-tot]").textContent=eur(t.total);
  var alc=t.items.some(function(x){return x.product.alcohol}),f=cartEl.querySelector("form");
  show(cartEl.querySelector("[data-age]"),alc);f.age18.required=alc;
 }
-if(cartEl)cartEl.addEventListener("input",function(e){var s=e.target.dataset&&e.target.dataset.slug;if(s){setQty(s,Number(e.target.value)||0);renderCart()}});
+if(cartEl)cartEl.addEventListener("input",function(e){var s=e.target.dataset&&e.target.dataset.idx;if(s){setQty(+s,Number(e.target.value)||0);renderCart()}});
 window.addEventListener("storage",function(e){if(e.key===KEY){badge();if(cartEl)renderCart()}});
 document.querySelectorAll("[data-shop]").forEach(shop);
 document.querySelectorAll("select[data-variant]").forEach(function(s){var w=s.closest(".ph-cta"),b=w.querySelector("[data-add-slug]"),pr=w.querySelector("[data-vprice]");function u(){var o=s.options[s.selectedIndex];b.dataset.addSlug=o.value;pr.textContent=o.dataset.price}s.addEventListener("change",u);u()});
-document.querySelectorAll("[data-add-slug]").forEach(function(b){var t=b.textContent,h;b.addEventListener("click",function(){dyn(b.dataset.addSlug);if(!P[b.dataset.addSlug])return;var qn=b.closest(".ph-shop-col"),qs=qn&&qn.querySelector(".ph-det-q span");add(b.dataset.addSlug,qs?Math.max(1,+qs.textContent||1):1);badge();b.textContent="Im Warenkorb ✓";clearTimeout(h);h=setTimeout(function(){b.textContent=t},1800)})});
+document.querySelectorAll("[data-add-slug]").forEach(function(b){var t=b.textContent,h;b.addEventListener("click",function(){dyn(b.dataset.addSlug);if(!P[b.dataset.addSlug])return;var qn=b.closest(".ph-shop-col"),qs=qn&&qn.querySelector(".ph-det-q span");nt=qn&&qn.querySelector(".ph-note textarea");add(b.dataset.addSlug,qs?Math.max(1,+qs.textContent||1):1,nt&&nt.value);badge();b.textContent="Im Warenkorb ✓";clearTimeout(h);h=setTimeout(function(){b.textContent=t},1800)})});
 if(cartEl)renderCart();
 badge();
 })();
