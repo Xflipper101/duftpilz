@@ -183,3 +183,8 @@ section[id]{scroll-margin-top:90px}
 .ph-card:has(.ph-photo[src$="home-maerchenwald.webp"]) .ph-cap{width:56.4%}
 .ph-img.tall:has(.ph-photo[src$="home-logo-filz-frei.webp"]){height:auto;aspect-ratio:1158/346;background:transparent;align-self:center}
 .ph-photo[src$="home-logo-filz-frei.webp"]{object-fit:contain;mix-blend-mode:normal;border-radius:0}
+.ft-bottom{max-width:72rem;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.ft-copy{flex:1 1 20rem}
+.ft-ki{display:flex;align-items:center;gap:.75rem;max-width:26rem;text-align:left;line-height:1.45}
+.ft-ki img{flex:none;width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+@media(max-width:640px){.ft-bottom{justify-content:center;text-align:center}.ft-ki{margin:0 auto}}
