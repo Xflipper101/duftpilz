@@ -1,0 +1,26 @@
+window.PILZ={
+fallback:{a:"Leider kann ich dir das nicht beantworten. Bitte kontaktieren Sie uns telefonisch oder per Mail, wir antworten so schnell wie möglich.",link:["/duftpilz/kontakt","Link-Platzhalter 1"]},
+answers:[
+{k:["hallo","hi ","hey","servus","guten tag","moin","gruess"],a:"Antwort-Platzhalter 2"},
+{k:["wer bist","was bist","name"],a:"Antwort-Platzhalter 3"},
+{k:["kraeuterzisch","zisch","limo","limonade"],a:"Antwort-Platzhalter 4",link:["/duftpilz/sprays","Link-Platzhalter 2"]},
+{k:["verwend","anwend","benutz","dosier","spruehstoss","wie viel"],a:"Antwort-Platzhalter 5"},
+{k:["sorte","geschmack","mate","tonic"],a:"Antwort-Platzhalter 6",link:["/duftpilz/sprays","Link-Platzhalter 3"]},
+{k:["zucker","suess","kalorie"],a:"Antwort-Platzhalter 7"},
+{k:["kostet","preis","teuer","euro","€"],a:"Antwort-Platzhalter 8"},
+{k:["reicht","haelt","lange haltbar"],a:"Antwort-Platzhalter 9"},
+{k:["sirup","warum spray"],a:"Antwort-Platzhalter 10"},
+{k:["kaufen","bestell","shop","warenkorb"],a:"Antwort-Platzhalter 11"},
+{k:["wald","moos","pilz","rinde"],a:"Antwort-Platzhalter 12",link:["/duftpilz/moos","Link-Platzhalter 4"]},
+{k:["wiese","blume","bluete"],a:"Antwort-Platzhalter 13",link:["/duftpilz/tinkturen","Link-Platzhalter 5"]},
+{k:["duft","verdampfer","diffuser"],a:"Antwort-Platzhalter 14",link:["/duftpilz/moos","Link-Platzhalter 6"]},
+{k:["chakra","aura","schutzkraft","spirit"],a:"Antwort-Platzhalter 15",link:["/duftpilz/schokoduft","Link-Platzhalter 7"]},
+{k:["destillat","hydrolat","kupfer"],a:"Antwort-Platzhalter 16",link:["/duftpilz/duft-masse","Link-Platzhalter 8"]},
+{k:["alter","18","ausweis","alkohol"],a:"Antwort-Platzhalter 18"},
+{k:["bezahl","zahlung","rechnung","paypal","karte"],a:"Antwort-Platzhalter 19"},
+{k:["versand","liefer","porto","paket","dauer"],a:"Antwort-Platzhalter 20",link:["/duftpilz/versand","Link-Platzhalter 10"]},
+{k:["rueckgabe","zurueck","umtausch","widerruf","erstatt"],a:"Antwort-Platzhalter 21",link:["/duftpilz/widerruf","Link-Platzhalter 11"]},
+{k:["ueber uns","wer ist","frau kopp","barbara"],a:"Antwort-Platzhalter 24",link:["/duftpilz/about","Link-Platzhalter 14"]},
+{k:["kontakt","telefon","anruf","mail","adresse","wo seid","wo sind","horben"],a:"Antwort-Platzhalter 25",link:["/duftpilz/kontakt","Link-Platzhalter 15"]},
+{k:["danke"],a:"Antwort-Platzhalter 26"}
+]};
