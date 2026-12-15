@@ -3,7 +3,7 @@ var D=window.SHOPDATA,P=D.products,KEY="fraukopp-cart",ROW=40,DRAG=.625,WSTEP=60
 var BTN="inline-flex items-center justify-center gap-2 font-medium transition-[transform,background-color,color,border-color,opacity] duration-150 ease-out active:not-disabled:scale-[0.96] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary h-11 px-5 text-sm rounded-md ";
 var PRI=BTN+"bg-primary text-primary-fg hover:bg-leaf",OUT=BTN+"border border-border bg-transparent text-fg hover:bg-surface";
 var INP="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-fg placeholder:text-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-var SHOPS={moos:{list:"moos",pre:"Wald-Duft "},pilz:{list:"pilz",pre:"Wald-Duft "},rinden:{list:"rinden",pre:"Wald-Duft "},tinktur:{list:"tinktur",pre:"Wiesen-Duft "},spray:{list:"spray",pre:"DuftPilz ",tag:"Spray",rows:3,single:true,prices:{20:2000,50:3000},img:"/duftpilz/assets/images/spray-flasche.webp"}};
+var SHOPS={moos:{list:"moos",pre:"Wald-Duft "},pilz:{list:"pilz",pre:"Wald-Duft "},rinden:{list:"rinden",pre:"Wald-Duft "},tinktur:{list:"tinktur",pre:"Wiesen-Duft "},spray:{list:"spray",pre:"DuftPilz ",tag:"Spray",rows:3,single:true,prices:{20:2000,50:3000},mix:{"Mischung Activ":"activ-duftspray","Mischung Stop":"stop-duftspray"},img:"/duftpilz/assets/images/spray-flasche.webp"}};
 var SIZES=[20,50],PRICES={20:1500,50:2500},IMG="/duftpilz/assets/images/moos-flasche.webp";
 var ICON={flower:'<circle cx="32" cy="22" r="5"/><ellipse cx="32" cy="11" rx="4.5" ry="7"/><ellipse cx="32" cy="33" rx="4.5" ry="7"/><ellipse cx="21" cy="22" rx="7" ry="4.5"/><ellipse cx="43" cy="22" rx="7" ry="4.5"/><path d="M32 38v18"/><path d="M32 46c-5 0-8-3-9-7 5-1 8 2 9 7z"/>',
 leaf:'<path d="M46 12c2 18-8 32-24 34C20 28 30 14 46 12z"/><path d="M40 18 22 46"/><path d="M34 24h-7M37 31h-8M31 38h-6"/>',
@@ -59,7 +59,7 @@ function drum(opts,idx,onChange,label,rows){
 }
 
 function shop(host){
- var cfg=SHOPS[host.dataset.shop],plants=D[cfg.list],C=combos(SIZES,cfg.prices||PRICES).filter(function(c){return !cfg.single||c.bottles.length===1}),plant=plants[0],combo=C[0];
+ var cfg=SHOPS[host.dataset.shop],plants=D[cfg.list].concat(Object.keys(cfg.mix||{})).sort(function(a,b){return a.localeCompare(b,"de")}),C=combos(SIZES,cfg.prices||PRICES).filter(function(c){return !cfg.single||c.bottles.length===1}),plant=plants[0],combo=C[0];
  var q=new URLSearchParams(location.search).get("pflanze");if(q){var f=plants.find(function(p){return p.toLowerCase()===q.toLowerCase()});if(f)plant=f}
  host.className="grid scroll-mt-28 items-center gap-10 sm:grid-cols-2 "+(host.dataset.cls||"");
  host.innerHTML='<div data-media><div class="relative w-full max-w-[180px]"><img src="'+(cfg.img||IMG)+'" alt="" class="w-full"><div class="absolute left-1/2 -translate-x-1/2 rounded-sm border border-forest/30 bg-surface/95 px-2 py-3 text-center shadow-sm top-[48%] w-[72%]"><span data-icon></span><p class="mt-1 font-display text-base leading-tight text-forest" data-name></p><p class="text-[9px] uppercase tracking-[0.18em] text-muted">'+(cfg.tag||"Destillat")+'</p></div></div></div>'
@@ -67,9 +67,10 @@ function shop(host){
  +'<label class="mt-4 block text-xs uppercase tracking-[0.18em] text-muted">Pflanze suchen<input type="search" placeholder="'+esc(host.dataset.ph)+'" class="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2 text-sm normal-case tracking-normal outline-none focus:border-leaf"></label>'
  +'<div data-miss></div><div class="mt-4" data-d1></div><p class="mt-4 text-xs uppercase tracking-[0.18em] text-muted">Menge</p><div class="mt-2" data-d2></div>'
  +'<p class="mt-4 text-sm" data-sel></p><p class="text-xs text-muted">inkl. 19 % MwSt.</p><button type="button" class="'+PRI+' mt-4 w-full" data-add>In den Warenkorb</button><a href="/duftpilz/warenkorb" class="'+OUT+' mt-2 w-full" data-go>Zum Warenkorb</a></div>';
+ function slugOf(s){return cfg.mix&&cfg.mix[plant]?cfg.mix[plant]+"-"+s:BY[cfg.pre+plant+"|"+s]}
  var $=function(s){return host.querySelector(s)},go=$("[data-go]"),img=$("img"),miss=$("[data-miss]");
  function upd(){$("[data-icon]").innerHTML=svg(plant,"mx-auto size-12 text-forest");$("[data-name]").textContent=plant;img.alt="Braune Flasche mit Etikett „"+plant+"“";
-  $("[data-sel]").innerHTML='Auswahl: <span class="font-medium">'+esc(plant)+"</span> · "+esc(combo.label)+" · "+eur(combo.price)}
+  $("[data-sel]").innerHTML='Auswahl: <span class="font-medium">'+esc(plant)+"</span> · "+esc(combo.label)+" · "+eur(cfg.single&&P[slugOf(combo.bottles[0])]?P[slugOf(combo.bottles[0])].price:combo.price)}
  var d1=drum(plants,plants.indexOf(plant),function(i){plant=plants[i];show(go,0);upd()},"Pflanze wählen",cfg.rows||7);
  var d2=drum(C.map(function(c){return c.label}),0,function(i){combo=C[i];show(go,0);upd()},"Menge wählen",3);
  $("[data-d1]").appendChild(d1.el);$("[data-d2]").appendChild(d2.el);show(go,0);upd();
@@ -77,7 +78,7 @@ function shop(host){
   var r=plants.find(function(p){return p.toLowerCase().startsWith(n)})||plants.find(function(p){return p.toLowerCase().indexOf(n)>=0});
   miss.innerHTML=n&&!r?'<div class="mt-3 rounded-md border border-leaf/40 bg-leaf/5 p-3 text-sm"><p class="text-muted">„'+esc(t.trim())+'“ ist noch nicht auf der Website zu finden. Gerne finden wir in einem persönlichen Gespräch das passende Kraut für dich.</p><a href="/duftpilz/kontakt" class="'+OUT+' mt-3 w-full">Zum Kontaktformular</a></div>':"";
   if(n&&r){plant=r;d1.set(plants.indexOf(r));show(go,0);upd()}});
- $("[data-add]").addEventListener("click",function(){var seen={};combo.bottles.forEach(function(s){if(seen[s])return;seen[s]=1;var slug=BY[cfg.pre+plant+"|"+s];
+ $("[data-add]").addEventListener("click",function(){var seen={};combo.bottles.forEach(function(s){if(seen[s])return;seen[s]=1;var slug=slugOf(s);
   if(slug)add(slug,combo.bottles.filter(function(x){return x===s}).length)});show(go,1)});
 }
 
