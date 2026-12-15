@@ -66,7 +66,7 @@ function shop(host){
  +'<div class="rounded-lg border border-border bg-surface p-6"><p class="text-xs uppercase tracking-[0.18em] text-leaf">Shop</p><h3 class="mt-2 font-display text-2xl">'+esc(host.dataset.title)+'</h3><p class="mt-1 text-sm text-muted">Pflanze und Menge durch Drehen aussuchen.</p>'
  +'<label class="mt-4 block text-xs uppercase tracking-[0.18em] text-muted">Pflanze suchen<input type="search" placeholder="'+esc(host.dataset.ph)+'" class="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2 text-sm normal-case tracking-normal outline-none focus:border-leaf"></label>'
  +'<div data-miss></div><div class="mt-4" data-d1></div><p class="mt-4 text-xs uppercase tracking-[0.18em] text-muted">Menge</p><div class="mt-2" data-d2></div>'
- +'<p class="mt-4 text-sm" data-sel></p><p class="text-xs text-muted">inkl. 7 % MwSt.</p><button type="button" class="'+PRI+' mt-4 w-full" data-add>In den Warenkorb</button><a href="/duftpilz/warenkorb" class="'+OUT+' mt-2 w-full" data-go>Zum Warenkorb</a></div>';
+ +'<p class="mt-4 text-sm" data-sel></p><p class="text-xs text-muted">inkl. 19 % MwSt.</p><button type="button" class="'+PRI+' mt-4 w-full" data-add>In den Warenkorb</button><a href="/duftpilz/warenkorb" class="'+OUT+' mt-2 w-full" data-go>Zum Warenkorb</a></div>';
  var $=function(s){return host.querySelector(s)},go=$("[data-go]"),img=$("img"),miss=$("[data-miss]");
  function upd(){$("[data-icon]").innerHTML=svg(plant,"mx-auto size-12 text-forest");$("[data-name]").textContent=plant;img.alt="Braune Flasche mit Etikett „"+plant+"“";
   $("[data-sel]").innerHTML='Auswahl: <span class="font-medium">'+esc(plant)+"</span> · "+esc(combo.label)+" · "+eur(combo.price)}
