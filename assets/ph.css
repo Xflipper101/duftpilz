@@ -181,3 +181,5 @@ section[id]{scroll-margin-top:90px}
 .ph-card .ph-img:has(.ph-photo[src$="home-maerchenwald.webp"]){aspect-ratio:1087/1446;width:56.4%;background:transparent}
 .ph-card .ph-photo[src$="home-maerchenwald.webp"]{object-fit:cover;border-radius:6px}
 .ph-card:has(.ph-photo[src$="home-maerchenwald.webp"]) .ph-cap{width:56.4%}
+.ph-img.tall:has(.ph-photo[src$="home-logo-filz.webp"]){height:auto;aspect-ratio:1344/756;background:transparent;align-self:center}
+.ph-photo[src$="home-logo-filz.webp"]{object-fit:cover;mix-blend-mode:normal;border-radius:6px}
