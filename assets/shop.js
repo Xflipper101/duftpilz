@@ -3,7 +3,7 @@ var D=window.SHOPDATA,P=D.products,KEY="fraukopp-cart",ROW=40,DRAG=.625,WSTEP=60
 var BTN="inline-flex items-center justify-center gap-2 font-medium transition-[transform,background-color,color,border-color,opacity] duration-150 ease-out active:not-disabled:scale-[0.96] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary h-11 px-5 text-sm rounded-md ";
 var PRI=BTN+"bg-primary text-primary-fg hover:bg-leaf",OUT=BTN+"border border-border bg-transparent text-fg hover:bg-surface";
 var INP="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-fg placeholder:text-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-var SHOPS={moos:{list:"moos",pre:"Wald-Duft "},pilz:{list:"pilz",pre:"Wald-Duft "},rinden:{list:"rinden",pre:"Wald-Duft "},tinktur:{list:"tinktur",pre:"Wiesen-Duft "},spray:{list:"spray",pre:"DuftPilz ",tag:"Spray",rows:3,single:true,img:"/duftpilz/assets/images/spray-flasche.webp"}};
+var SHOPS={moos:{list:"moos",pre:"Wald-Duft "},pilz:{list:"pilz",pre:"Wald-Duft "},rinden:{list:"rinden",pre:"Wald-Duft "},tinktur:{list:"tinktur",pre:"Wiesen-Duft "},spray:{list:"spray",pre:"DuftPilz ",tag:"Spray",rows:3,single:true,prices:{20:2000,50:3000},img:"/duftpilz/assets/images/spray-flasche.webp"}};
 var SIZES=[20,50],PRICES={20:1500,50:2500},IMG="/duftpilz/assets/images/moos-flasche.webp";
 var ICON={flower:'<circle cx="32" cy="22" r="5"/><ellipse cx="32" cy="11" rx="4.5" ry="7"/><ellipse cx="32" cy="33" rx="4.5" ry="7"/><ellipse cx="21" cy="22" rx="7" ry="4.5"/><ellipse cx="43" cy="22" rx="7" ry="4.5"/><path d="M32 38v18"/><path d="M32 46c-5 0-8-3-9-7 5-1 8 2 9 7z"/>',
 leaf:'<path d="M46 12c2 18-8 32-24 34C20 28 30 14 46 12z"/><path d="M40 18 22 46"/><path d="M34 24h-7M37 31h-8M31 38h-6"/>',
@@ -59,7 +59,7 @@ function drum(opts,idx,onChange,label,rows){
 }
 
 function shop(host){
- var cfg=SHOPS[host.dataset.shop],plants=D[cfg.list],C=combos(SIZES,PRICES).filter(function(c){return !cfg.single||c.bottles.length===1}),plant=plants[0],combo=C[0];
+ var cfg=SHOPS[host.dataset.shop],plants=D[cfg.list],C=combos(SIZES,cfg.prices||PRICES).filter(function(c){return !cfg.single||c.bottles.length===1}),plant=plants[0],combo=C[0];
  var q=new URLSearchParams(location.search).get("pflanze");if(q){var f=plants.find(function(p){return p.toLowerCase()===q.toLowerCase()});if(f)plant=f}
  host.className="grid scroll-mt-28 items-center gap-10 sm:grid-cols-2 "+(host.dataset.cls||"");
  host.innerHTML='<div data-media><div class="relative w-full max-w-[180px]"><img src="'+(cfg.img||IMG)+'" alt="" class="w-full"><div class="absolute left-1/2 -translate-x-1/2 rounded-sm border border-forest/30 bg-surface/95 px-2 py-3 text-center shadow-sm top-[48%] w-[72%]"><span data-icon></span><p class="mt-1 font-display text-base leading-tight text-forest" data-name></p><p class="text-[9px] uppercase tracking-[0.18em] text-muted">'+(cfg.tag||"Destillat")+'</p></div></div></div>'
