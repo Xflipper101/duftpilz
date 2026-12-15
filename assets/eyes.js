@@ -16,7 +16,7 @@
   function norm(t){return t.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')}
   function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function answer(q){
-    var n=norm(q),best=null,score=0;
+    var n=' '+norm(q)+' ',best=null,score=0;
     PILZ.answers.forEach(function(a){
       var sc=0;a.k.forEach(function(k){if(n.indexOf(k)>=0)sc+=k.length});
       if(sc>score){score=sc;best=a}

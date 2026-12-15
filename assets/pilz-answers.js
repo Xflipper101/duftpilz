@@ -13,6 +13,7 @@ answers:[
 {k:["kontakt","telefon","anruf","anrufen","e-mail","email","mail","adresse","erreich","wo seid","wo sind"],a:"Antwort-Platzhalter 25",link:["/duftpilz/kontakt","Link-Platzhalter 15"]},
 {k:["danke","dankeschoen","vielen dank","merci"],a:"Antwort-Platzhalter 26"},
 
+{k:[" essen"," iss ","isst","gegessen","essbar","verzehr","lebensmittel","nahrung","trinken","trinkbar","getraenk","schluck","in den mund","lecker","schmeckt","schmecken","kochen mit","backen","zum kochen","verspeis","naschen"],a:"Unsere Produkte sind nicht zum Verzehr bestimmt. Es handelt sich nicht um ein Lebensmittel."},
 {k:["therapie","therapeut","heilung","heilen","heilt","heilmittel","behandlung","behandeln","medizin","medikament","arznei","krankheit","aromatherapie","gesund"],a:"Nein, unsere Produkte sind keine Therapie und wirken auch nicht an einer Therapie mit."},
 {k:["badezimmer","bad ","im bad","badzimmer","dusche","toilette"," wc","klo","gaestebad"],a:"Wir empfehlen unsere Simmer-Lampe samt SchokoDuft oder DuftZucker.",link:["/duftpilz/duft-masse","Zu DuftZucker"]},
 {k:["dezent","intensiv","stark","kraeftig","schwach","mild","sanft","aufdringlich","penetrant","wie stark","duftstaerke","intensitaet"],a:"Wir setzen bewusst auf einen dezenten Duft, mit stärkerer Wirkung auf unser Unterbewusstsein."},
