@@ -200,5 +200,5 @@ section[id]{scroll-margin-top:90px}
 button.ph-go{border:0;cursor:pointer;font-family:inherit;line-height:inherit}
 .ph-top:has(.ph-photo[src$="raeucher-wohnzimmer.webp"]){aspect-ratio:16/9}
 .ph-photo[src$="raeucher-wohnzimmer.webp"]{object-fit:cover;object-position:50% 70%;mix-blend-mode:normal}
-.ph-img.tall:has(.ph-photo[src$="raeucher-schild.webp"]){aspect-ratio:1;height:auto;width:72%;justify-self:center;align-self:center;margin:0 auto;background:transparent}
-.ph-photo[src$="raeucher-schild.webp"]{object-fit:contain;mix-blend-mode:normal;border-radius:0}
+.ph-img.tall:has(.ph-photo[src$="raeucher-schild-frei.webp"]){aspect-ratio:1;height:auto;width:76%;justify-self:center;align-self:center;margin:0 auto;background:transparent}
+.ph-photo[src$="raeucher-schild-frei.webp"]{object-fit:contain;mix-blend-mode:normal;border-radius:0}
