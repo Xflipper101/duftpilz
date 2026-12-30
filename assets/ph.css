@@ -202,3 +202,5 @@ button.ph-go{border:0;cursor:pointer;font-family:inherit;line-height:inherit}
 .ph-photo[src$="raeucher-wohnzimmer.webp"]{object-fit:cover;object-position:50% 70%;mix-blend-mode:normal}
 .ph-img.tall:has(.ph-photo[src$="raeucher-schild-frei.webp"]){aspect-ratio:1;height:auto;width:76%;justify-self:center;align-self:center;margin:0 auto;background:transparent}
 .ph-photo[src$="raeucher-schild-frei.webp"]{object-fit:contain;mix-blend-mode:normal;border-radius:0}
+
+#mehr2 .ph-shop-col{justify-content:center}#mehr2 .ph-det{flex:0 0 auto}#mehr2 .ph-go{align-self:flex-start}
