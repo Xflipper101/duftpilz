@@ -208,3 +208,5 @@ button.ph-go{border:0;cursor:pointer;font-family:inherit;line-height:inherit}
 #mehr2 .ph-dn .ph-img:has(.ph-photo){background:transparent}
 @media(min-width:701px){.ph-nav{gap:0}.ph-nav a{padding:.5rem .5rem;font-size:.95rem}}
 .ph-card-t{margin:.4rem 0 0;font-size:.9rem;color:#6b5a52}.ph-card:has(.ph-photo[src$="spray-stop.webp"]) .ph-card-t{width:75%}
+
+.ph-dn-ctl input[type=range]{-webkit-appearance:none;appearance:none;height:34px;background:transparent}.ph-dn-ctl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#f3d27a,#2f3550)}.ph-dn-ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-14px;border:0;background:var(--knob) center/contain no-repeat}.ph-dn-ctl input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#f3d27a,#2f3550)}.ph-dn-ctl input[type=range]::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:0;background:var(--knob) center/contain no-repeat}
