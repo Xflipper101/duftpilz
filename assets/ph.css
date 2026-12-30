@@ -207,3 +207,4 @@ button.ph-go{border:0;cursor:pointer;font-family:inherit;line-height:inherit}
 #mehr2 .ph-dn{display:flex;flex-direction:column;gap:1rem}#mehr2 .ph-dn .ph-img.tall{height:auto;aspect-ratio:1246/832}.ph-dn-night{transition:opacity .15s}.ph-dn-ctl{display:flex;align-items:center;justify-content:center;gap:.8rem;color:#5b4740;font-size:.95rem}.ph-dn-ctl input{flex:1;max-width:320px;accent-color:#8b2a1f;cursor:pointer}
 #mehr2 .ph-dn .ph-img:has(.ph-photo){background:transparent}
 @media(min-width:701px){.ph-nav{gap:0}.ph-nav a{padding:.5rem .5rem;font-size:.95rem}}
+.ph-card-t{margin:.4rem 0 0;font-size:.9rem;color:#6b5a52}.ph-card:has(.ph-photo[src$="spray-stop.webp"]) .ph-card-t{width:75%}
