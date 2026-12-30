@@ -204,3 +204,4 @@ button.ph-go{border:0;cursor:pointer;font-family:inherit;line-height:inherit}
 .ph-photo[src$="raeucher-schild-frei.webp"]{object-fit:contain;mix-blend-mode:normal;border-radius:0}
 
 #mehr2 .ph-shop-col{justify-content:center}#mehr2 .ph-kerze-p{margin:0;font-size:1.05rem;color:#5b4740}#mehr2 .ph-go{align-self:flex-start}
+#mehr2 .ph-dn{display:flex;flex-direction:column;gap:1rem}#mehr2 .ph-dn .ph-img.tall{height:auto;aspect-ratio:1246/832}.ph-dn-night{transition:opacity .15s}.ph-dn-ctl{display:flex;align-items:center;justify-content:center;gap:.8rem;color:#5b4740;font-size:.95rem}.ph-dn-ctl input{flex:1;max-width:320px;accent-color:#8b2a1f;cursor:pointer}
